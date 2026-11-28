@@ -54,6 +54,7 @@ Add the following shortcuts to **Keyboard Shortcuts (JSON)** (`Preferences: Open
 | cmd+k&nbsp;s | Focus terminal and run `pytest <file> --screenshot=on` (headless + screenshot) |
 | cmd+k&nbsp;v | Focus terminal and run `pytest <file> --video=on` (record video) |
 | cmd+k&nbsp;r | Focus terminal and run `pytest <file> --html=reports/<file>.html --self-contained-html` |
+| cmd+k&nbsp;w | Focus terminal and run `pytest <file> --tracing=on`  (trace viewer) |
 
 #### Selected Function (`shift+cmd+k ...`)
 
@@ -64,6 +65,7 @@ Add the following shortcuts to **Keyboard Shortcuts (JSON)** (`Preferences: Open
 | shift+cmd+k&nbsp;s | Focus terminal and run `pytest <file>::<function> --screenshot=on` (headless + screenshot) |
 | shift+cmd+k&nbsp;v | Focus terminal and run `pytest <file>::<function> --video=on` (record video) |
 | shift+cmd+k&nbsp;r | Focus terminal and run `pytest <file>::<function> --html=reports/<file>-<function>.html --self-contained-html` |
+| shift+cmd+k&nbsp;w | Focus terminal and run `pytest <file>::<function> --tracing=on` (trace viewer) |
 
 ```json
 // Place your key bindings in this file to override the defaults
@@ -143,6 +145,22 @@ Add the following shortcuts to **Keyboard Shortcuts (JSON)** (`Preferences: Open
           "command": "workbench.action.terminal.sendSequence",
           "args": {
             "text": "pytest ${relativeFile} --html=reports/${fileBasenameNoExtension}.html --self-contained-html\u000d"
+          }
+        }
+      ]
+    },
+    "when": "editorTextFocus && editorLangId == 'python'"
+  },
+  {
+    "key": "cmd+k w",
+    "command": "runCommands",
+    "args": {
+      "commands": [
+        "workbench.action.terminal.focus",
+        {
+          "command": "workbench.action.terminal.sendSequence",
+          "args": {
+            "text": "pytest ${relativeFile} --tracing=on\u000d"
           }
         }
       ]
@@ -230,6 +248,22 @@ Add the following shortcuts to **Keyboard Shortcuts (JSON)** (`Preferences: Open
       ]
     },
     "when": "editorTextFocus && editorLangId == 'python' && editorHasSelection"
-  }
+  },
+  {
+    "key": "shift+cmd+k w",
+    "command": "runCommands",
+    "args": {
+      "commands": [
+        "workbench.action.terminal.focus",
+        {
+          "command": "workbench.action.terminal.sendSequence",
+          "args": {
+            "text": "pytest ${relativeFile}::${selectedText} --tracing=on\u000d"
+          }
+        }
+      ]
+    },
+    "when": "editorTextFocus && editorLangId == 'python' && editorHasSelection"
+  },
 ]
 ```
