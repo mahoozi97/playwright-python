@@ -28,6 +28,9 @@ pytest --help
 # Run a specific test file from your terminal
 pytest file_name.py
 
+# Run a specific test file and show print() output
+pytest file_name.py -s
+
 # Run a specific test function or class
 pytest file_name.py::test_function_name
 
